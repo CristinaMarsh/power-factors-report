@@ -3,6 +3,7 @@ sys.path.insert(0, '/tmp/work')
 from fx2 import X
 from revise import R as REV
 from ref import market_table, directory, REF_CSS, REF_JS
+from derived import derived_section, DV_CSS
 from visuals import timeline, LEGEND, coverage, sg1_figs, my1_fig, gb3_figs, gb3_price_fig, FIG_CSS, GB3_CSS
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/work/src_original.html'
@@ -215,16 +216,16 @@ overview = f'''
 # insert overview right before the report <h1> title (after dashboard banner)
 anchor = '<h1><strong>欧美及亚太 17 个电力市场日前电价预测增量公开因子与数据源核查报告</strong></h1>'
 assert anchor in s2
-s2 = s2.replace(anchor, overview + market_table() + directory(card_src, rows_meta) + anchor, 1)
+s2 = s2.replace(anchor, overview + market_table() + directory(card_src, rows_meta) + derived_section(mark) + anchor, 1)
 
 # remove the v1 inline formula CSS block is harmless; add v2 CSS
-css = open('/tmp/work/v2.css', encoding='utf-8').read() + FIG_CSS + GB3_CSS + REF_CSS
+css = open('/tmp/work/v2.css', encoding='utf-8').read() + FIG_CSS + GB3_CSS + REF_CSS + DV_CSS
 i = s2.find('</style>'); s2 = s2[:i] + css + s2[i:]
 
 # version switch + filter script
 s2 = s2.replace('<span class="brand-tag">2026-11 口径</span>',
                 '<span class="brand-tag">2026-11 口径</span><span class="brand-tag v2tag">v2</span>', 1)
-s2 = s2.replace('<title>', '<title>v2 · ', 1)
+
 js = open('/tmp/work/v2.js', encoding='utf-8').read() + REF_JS
 i = s2.rfind('</body>'); s2 = s2[:i] + '<script>' + js + '</script>' + s2[i:]
 

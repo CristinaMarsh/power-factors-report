@@ -1,11 +1,21 @@
-# 17 个电力市场日前电价增量公开因子
+# Incremental Day-Ahead Price Factors for 17 Power Markets · 17 个电力市场日前电价增量公开因子
 
-一个公益性质的开放参考站点：整理欧洲、美国、亚洲 17 个电力市场里，可能对日前电价预测有增量信息的公开因子，并逐项核对发布时点、计算公式与数据来源。
+An open, non-commercial reference on public data that can add information to day-ahead electricity price forecasting in 17 markets across Europe, the US and Asia-Pacific. Every publication time, formula and data source is checked against official documents; anything that could not be verified is marked and left blank.
 
-- 在线阅读：https://cristinamarsh.github.io/power-factors-report/
-- 内容：72 个因子卡片（发布时点条、影响机制、计算公式与符号表、数据源与许可）；市场机制速查表（闸门、时段粒度、价格上下限、碳价机制）；数据源目录（访问方式、费用、入口、已验证的接口示例）。
-- 核对原则：公式与参数只采用所引官方来源能核对到的内容；核对不到的标注“待核”并留空，不做推测。
-- 生成方式：`tools/` 下的 Python 脚本把报告底稿渲染成单文件 HTML，数学公式用 KaTeX 预渲染为 MathML，无外部依赖。
-- 数据：原始数据不放在本仓库。
+一个公益性质的开放参考站点：整理欧洲、美国、亚洲 17 个电力市场里，可能对日前电价预测有增量信息的公开因子，并逐项核对发布时点、计算公式与数据来源；核对不到的标注“待核”并留空。
 
-欢迎通过 Issue 指出错误或补充来源。
+- English: https://cristinamarsh.github.io/power-factors-report/en.html
+- 中文：https://cristinamarsh.github.io/power-factors-report/
+
+Contents · 内容
+- 72 factor cards: publication timing relative to gate closure, price mechanism, formula with symbol table, data sources and licences · 72 个因子卡片
+- Market rules at a glance: gate closure, interval, price limits, carbon pricing · 市场机制速查表
+- Data source directory: access type, cost, entry points, verified API examples · 数据源目录
+- Derived factor candidates from open-source projects, pinned to checked commits · 开源项目派生因子候选
+
+Build · 生成
+- `tools/build_v2.py` renders the Chinese page (`index.html`); formulas are pre-rendered to MathML with KaTeX, no external dependencies at view time.
+- `tools/i18n.py apply index.html en.html` produces the English page from the segment translations in `tools/i18n/`.
+- Raw data are not stored in this repository. 原始数据不放在本仓库。
+
+Corrections and additional sources are welcome via Issues. 欢迎通过 Issue 指出错误或补充来源。

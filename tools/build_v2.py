@@ -219,12 +219,12 @@ assert anchor in s2
 s2 = s2.replace(anchor, overview + market_table() + directory(card_src, rows_meta) + derived_section(mark) + anchor, 1)
 
 # remove the v1 inline formula CSS block is harmless; add v2 CSS
-css = open('/tmp/work/v2.css', encoding='utf-8').read() + FIG_CSS + GB3_CSS + REF_CSS + DV_CSS
+css = open('/tmp/work/v2.css', encoding='utf-8').read() + FIG_CSS + GB3_CSS + REF_CSS + DV_CSS + '.lang-switch{margin-left:8px;font-size:12px;font-weight:600;padding:2px 9px;border:1px solid var(--border);border-radius:999px;color:var(--accent);text-decoration:none;white-space:nowrap}.lang-switch:hover{background:var(--surface-muted)}'
 i = s2.find('</style>'); s2 = s2[:i] + css + s2[i:]
 
 # version switch + filter script
 s2 = s2.replace('<span class="brand-tag">2026-11 口径</span>',
-                '<span class="brand-tag">2026-11 口径</span><span class="brand-tag v2tag">v2</span>', 1)
+                '<span class="brand-tag">2026-11 口径</span><span class="brand-tag v2tag">v2</span><a class="lang-switch" href="en.html" hreflang="en" lang="en">EN</a>', 1)
 
 js = open('/tmp/work/v2.js', encoding='utf-8').read() + REF_JS
 i = s2.rfind('</body>'); s2 = s2[:i] + '<script>' + js + '</script>' + s2[i:]
